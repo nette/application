@@ -39,7 +39,7 @@ final class Template%a% extends Latte\Runtime\Template
 				try {
 					echo '
 				#';
-					echo LR\HtmlHelpers::escapeText($id) /* pos %d%:6 */;
+					echo %a?%LR\HtmlHelpers::escapeText(%a%) /* pos %d%:6 */;
 					echo '
 		';
 

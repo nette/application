@@ -80,7 +80,7 @@ final class Template%a% extends Latte\Runtime\Template
 
 		$this->global->snippetDriver->enter('script', 'static') /* pos %d%:10 */;
 		try {
-			echo LR\Helpers::escapeJs('x') /* pos %d%:29 */;
+			echo %a?%LR\Helpers::escapeJs(%a%) /* pos %d%:29 */;
 
 		} finally {
 			$this->global->snippetDriver->leave();
@@ -97,7 +97,7 @@ final class Template%a% extends Latte\Runtime\Template
 
 		$this->global->snippetDriver->enter('hello', 'static') /* pos %d%:10 */;
 		try {
-			echo LR\Helpers::escapeJs('y') /* pos %d%:32 */;
+			echo %a?%LR\Helpers::escapeJs(%a%) /* pos %d%:32 */;
 
 		} finally {
 			$this->global->snippetDriver->leave();
