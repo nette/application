@@ -1,5 +1,10 @@
 # Upgrading nette/application
 
+## 3.3.2
+
+- **Changed** `Nette\Application\UI\Component::link()` now treats an argument passed both by position and by name for the same parameter of the target method, e.g. `link('show', ['id' => 1, 2])`, as an invalid link reported according to `Nette\Application\UI\Presenter::$invalidLinkMode`; previously the positional value was used and the named one silently dropped, so pass each parameter only once (fbbc9495)
+- **Changed** `#[Nette\Application\Attributes\Requires]` on a presenter class now applies also to its descendants, a rule set in a descendant overriding the same rule of its ancestors; previously a class-level attribute of an ancestor was ignored, so restate in the descendant any rule it is not to inherit (e4dd531e)
+
 ## 3.3.1
 
 - **Renamed** `Nette\Application\Request::FORWARD` → `Nette\Application\Request::Forward`; the old name is silently deprecated (4616cc9f)
