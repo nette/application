@@ -13,7 +13,6 @@ use function func_num_args;
 
 /**
  * Presenter request.
- *
  * @property-deprecated string $presenterName
  * @property-deprecated array<string,mixed> $parameters
  * @property-deprecated array<string,mixed> $post

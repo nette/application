@@ -19,7 +19,6 @@ use function is_array, is_string, sprintf;
 
 /**
  * Application extension for Nette DI.
- *
  * @property object{
  *     debugger: bool|null,
  *     errorPresenter: string|array{'4xx': string, '5xx': string},

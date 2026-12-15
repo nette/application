@@ -18,7 +18,6 @@ use function is_string;
 
 /**
  * Latte extension for Nette DI.
- *
  * @property object{
  *     debugger: bool|'all'|null,
  *     extensions: array<string|Nette\DI\Definitions\Statement>,
