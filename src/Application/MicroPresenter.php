@@ -116,7 +116,14 @@ final class MicroPresenter implements Application\IPresenter
 			? new $class
 			: new Nette\Bridges\ApplicationLatte\DefaultTemplate($latte);
 
-		$template->setParameters($this->request->getParameters());
+		$params = $this->request->getParameters();
+		foreach ($params as $name => $_) { // the URL must not set positional {parameters}, $this, Latte internals and default variables
+			if (is_numeric($name) || $name === 'this' || str_starts_with($name, 'ʟ_') || (!$class && property_exists($template, $name))) {
+				unset($params[$name]);
+			}
+		}
+
+		$template->setParameters($params);
 		$template->presenter = $this;
 		$template->context = $this->context;
 		if ($this->httpRequest) {
