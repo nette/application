@@ -11,3 +11,9 @@ Model-View-Controller is a software architecture that was created to satisfy the
 Please, [see documentation](https://doc.nette.org/application).
 
 If you like Nette, **[please make a donation now](https://nette.org/donate)**. Thank you!
+
+
+Supported Versions
+------------------
+
+Version **3.3** is supported, version **3.2** receives security fixes only. Versions 3.1 and older have reached their end of support and receive no further fixes.
