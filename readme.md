@@ -1,6 +1,9 @@
 Nette Application MVC
 =====================
 
+> [!WARNING]
+> Version 3.1 has reached its end of support. Please upgrade to the [latest version](https://github.com/nette/application).
+
 [![Downloads this Month](https://img.shields.io/packagist/dm/nette/application.svg)](https://packagist.org/packages/nette/application)
 [![Tests](https://github.com/nette/application/actions/workflows/tests.yml/badge.svg?branch=v3.1)](https://github.com/nette/application/actions)
 [![Latest Stable Version](https://poser.pugx.org/nette/application/v/stable)](https://github.com/nette/application/releases)
