@@ -1,6 +1,9 @@
 Nette Application MVC
 =====================
 
+> [!WARNING]
+> Version 2.3 has reached its end of support. Please upgrade to the [latest version](https://github.com/nette/application).
+
 [![Downloads this Month](https://img.shields.io/packagist/dm/nette/application.svg)](https://packagist.org/packages/nette/application)
 [![Build Status](https://travis-ci.org/nette/application.svg?branch=v2.3)](https://travis-ci.org/nette/application)
 
