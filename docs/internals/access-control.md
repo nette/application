@@ -52,16 +52,28 @@ also called with the same reflection — the two mechanisms coexist.
 header** (`$httpRequest->isFrom(FetchSite::SameOrigin)`), not from a SameSite
 cookie.
 
+**Over plain `http://`** (an intranet, `http://project.test`, an IP address; not
+localhost) no browser sends that header, and nette/http looks for other evidence:
+
+- nette/http 3.4 has the `_nss` cookie, which `HttpExtension` sends;
+- nette/http 4.0 has no cookie and compares `Origin`, or `Referer` when there is no
+  `Origin`. A signal called by a link is a GET, and browsers omit `Origin` there, so
+  **such a signal stands on `Referer` alone**. With `Referrer-Policy: no-referrer`,
+  or `rel="noreferrer"` on the link, it is taken for a foreign one. An AJAX GET
+  behaves the same. Forms are POST and carry `Origin`, but the same policy turns it
+  into `Origin: null`, so they fail too.
+
 A violation does **not** produce an error: it calls `Presenter::detectedCsrf()`,
 whose default is `redirect('this')` — **the signal is silently dropped** and the
-page reloads without it. `detectedCsrf()` is public and overridable.
+page reloads without it. `detectedCsrf()` is public and overridable. When signals
+"do nothing" on an `http://` site, this is the first place to look.
 
 ## `UI\Form` has its own, parallel check
 
 `Form::signalReceived('submit')` does **not** go through `AccessPolicy` for CSRF:
-it re-checks `Sec-Fetch-Site` itself, gated by the `$crossOrigin` flag from
-nette/forms (`allowCrossOrigin()`), and calls the same `detectedCsrf()`. Two more
-suppressions live here: a request with the `RESTORED` flag (set by
-`Presenter::restoreRequest` for re-sent POSTs) skips `fireEvents()` entirely, and
-`receiveHttpData()` returns null for forwarded requests — a form never submits
-across a forward.
+it calls `isFrom()` itself, so the rules for plain `http://` above hold for it too,
+gated by the `$crossOrigin` flag from nette/forms (`allowCrossOrigin()`), and calls
+the same `detectedCsrf()`. Two more suppressions live here: a request with the
+`RESTORED` flag (set by `Presenter::restoreRequest` for re-sent POSTs) skips
+`fireEvents()` entirely, and `receiveHttpData()` returns null for forwarded
+requests — a form never submits across a forward.
