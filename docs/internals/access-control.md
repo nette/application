@@ -50,8 +50,10 @@ site runs only the attribute policy.
 `AccessPolicy::applyInternalRules` — unless the method opts out via
 `#[Requires(sameOrigin: false)]`, the deprecated `#[CrossOrigin]`, or a legacy
 `@crossOrigin` annotation. Same-origin is verified from the **`Sec-Fetch-Site`
-header** (`$httpRequest->isFrom(FetchSite::SameOrigin)`), not from a SameSite
-cookie.
+header** (`$httpRequest->isFrom(FetchSite::SameOrigin)`). Over plain `http://`
+(except to localhost) no browser sends it; nette/http then falls back to the
+SameSite cookie `_nss`, which `HttpExtension` sends, so signals work there unless
+`http: disableNetteCookie` is on.
 
 A violation does **not** produce an error: it calls `Presenter::detectedCsrf()`,
 whose default is `redirect('this')` — **the signal is silently dropped** and the
