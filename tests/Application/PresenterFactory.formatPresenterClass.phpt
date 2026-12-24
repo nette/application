@@ -110,6 +110,32 @@ test('mapping of a submodule', function () {
 });
 
 
+test('mapping of a submodule declared before the module', function () {
+	$factory = new PresenterFactory;
+
+	$factory->setMapping([
+		'Foo:Bar' => 'Other\App\*Mod\*Presenter',
+		'Foo' => 'My\App\*Mod\*Presenter',
+	]);
+
+	Assert::same('My\App\BarPresenter', $factory->formatPresenterClass('Foo:Bar'));
+	Assert::same('Other\App\BazPresenter', $factory->formatPresenterClass('Foo:Bar:Baz'));
+	Assert::same('My\App\Bar2Mod\BazPresenter', $factory->formatPresenterClass('Foo:Bar2:Baz'));
+});
+
+
+test('time is linear to the number of modules', function () {
+	$factory = new PresenterFactory;
+
+	$start = hrtime(true);
+	Assert::same(
+		'App\Presentation\\' . str_repeat('a\\', 60_000) . 'b\bPresenter',
+		$factory->formatPresenterClass(str_repeat('a:', 60_000) . 'b'),
+	);
+	Assert::true((hrtime(true) - $start) / 1e9 < 1);
+});
+
+
 test('array-based hierarchical mapping', function () {
 	$factory = new PresenterFactory;
 	$factory->setMapping([
