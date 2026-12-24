@@ -8,7 +8,7 @@
 namespace Nette\Application;
 
 use Nette;
-use function count, is_array, is_string;
+use function count, is_array, is_string, strlen;
 
 
 /**
@@ -114,18 +114,20 @@ class PresenterFactory implements IPresenterFactory
 		if (!Nette\Utils\Strings::match($presenter, '#^[a-zA-Z\x7f-\xff][a-zA-Z0-9\x7f-\xff:]*$#D')) {
 			throw new InvalidPresenterException("Presenter name must be alphanumeric string, '$presenter' is invalid.");
 		}
-		$parts = explode(':', $presenter);
+
 		$mapping = $this->mapping['*'];
-		for ($i = count($parts) - 1; $i > 0; $i--) { // the longest module prefix wins
-			if (isset($this->mapping[$module = implode(':', array_slice($parts, 0, $i))])) {
-				$mapping = $this->mapping[$module];
-				$parts = array_slice($parts, $i);
-				break;
+		$prefix = '';
+		foreach ($this->mapping as $module => $mask) { // the longest module prefix wins
+			$module .= ':';
+			if (strlen($module) > strlen($prefix) && str_starts_with($presenter, $module)) {
+				$mapping = $mask;
+				$prefix = $module;
 			}
 		}
 
-		while ($part = array_shift($parts)) {
-			$mapping[0] .= strtr($mapping[$parts ? 1 : 2], ['**' => "$part\\$part", '*' => $part]);
+		$parts = explode(':', substr($presenter, strlen($prefix)));
+		for ($i = 0; $part = $parts[$i] ?? null; $i++) {
+			$mapping[0] .= strtr($mapping[isset($parts[$i + 1]) ? 1 : 2], ['**' => "$part\\$part", '*' => $part]);
 		}
 
 		return $mapping[0];
