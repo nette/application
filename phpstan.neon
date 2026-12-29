@@ -49,6 +49,12 @@ parameters:
 			identifier: nullCoalesce.offset
 			path: src/Application/Routers/Route.php
 
+		# ParameterConverter: castScalar() gets only scalar types, PHPStan counts with all that settype() can produce
+		-
+			identifier: cast.string
+			count: 1
+			path: src/Application/UI/ParameterConverter.php
+
 		# MicroPresenter uses duck typing for template objects and nullable container
 		-
 			path: src/Application/MicroPresenter.php
