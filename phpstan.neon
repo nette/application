@@ -49,6 +49,12 @@ parameters:
 			identifier: nullCoalesce.offset
 			path: src/Application/Routers/Route.php
 
+		# Presenter: older versions of nette/security do not have User::getExpiredId()
+		-
+			identifier: function.alreadyNarrowedType
+			path: src/Application/UI/Presenter.php
+			reportUnmatched: false
+
 		# MicroPresenter uses duck typing for template objects and nullable container
 		-
 			path: src/Application/MicroPresenter.php
