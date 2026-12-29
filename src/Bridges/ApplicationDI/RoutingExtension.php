@@ -15,7 +15,6 @@ use Tracy;
 
 /**
  * Routing extension for Nette DI.
- *
  * @property object{
  *     debugger: bool|null,
  *     routes: array<string, string>,

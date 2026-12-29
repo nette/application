@@ -16,7 +16,6 @@ use function array_slice, count, func_get_args, func_num_args, is_array, is_stri
 
 /**
  * Presenter component represents a webpage instance. It converts Request to Response.
- *
  * @property-deprecated Nette\Application\Request $request
  * @property-deprecated string $action
  * @property-deprecated string $view

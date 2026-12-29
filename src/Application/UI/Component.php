@@ -17,7 +17,6 @@ use function array_key_exists, array_slice, func_get_args, func_num_args, is_arr
  * Components are persistent objects located on a presenter. They have ability to own
  * other child components, and interact with user. Components have properties
  * for storing their status, and responds to user command.
- *
  * @property-deprecated Presenter $presenter
  * @property-deprecated bool $linkCurrent
  * @implements \ArrayAccess<string, Nette\ComponentModel\IComponent>
