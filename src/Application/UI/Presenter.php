@@ -935,7 +935,12 @@ abstract class Presenter extends Control implements Application\IPresenter
 			$key = Nette\Utils\Random::generate(5);
 		} while ($session->get($key));
 
-		$session->set($key, [$this->user?->getId(), $this->request]);
+		$userId = $this->user?->getId();
+		if ($userId === null && $this->user && method_exists($this->user, 'getExpiredId')) { // since nette/security 3.2.10
+			$userId = $this->user->getExpiredId();
+		}
+
+		$session->set($key, [$userId, $this->request]);
 		$session->setExpiration($expiration, $key);
 		return $key;
 	}
