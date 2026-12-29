@@ -13,7 +13,6 @@ use function sprintf;
 
 /**
  * Control is renderable Presenter component.
- *
  * @property-read Nette\Bridges\ApplicationLatte\DefaultTemplate $template
  */
 abstract class Control extends Component implements Renderable
