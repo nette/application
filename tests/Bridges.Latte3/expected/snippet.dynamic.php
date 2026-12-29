@@ -39,7 +39,7 @@ final class Template%a% extends Latte\Runtime\Template
 				try {
 					echo '
 				#';
-					echo LR\%a%Text($id) /* %a% */;
+					echo %a?%LR\%a%Text(%a%) /* %a% */;
 					echo '
 		';
 
