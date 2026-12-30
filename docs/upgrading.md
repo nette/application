@@ -2,8 +2,9 @@
 
 ## 3.3.2
 
-- **Changed** `Nette\Application\UI\Component::link()` now treats an argument passed both by position and by name for the same parameter of the target method, e.g. `link('show', ['id' => 1, 2])`, as an invalid link reported according to `Nette\Application\UI\Presenter::$invalidLinkMode`; previously the positional value was used and the named one silently dropped, so pass each parameter only once (fbbc9495)
-- **Changed** `#[Nette\Application\Attributes\Requires]` on a presenter class now applies also to its descendants, a rule set in a descendant overriding the same rule of its ancestors; previously a class-level attribute of an ancestor was ignored, so restate in the descendant any rule it is not to inherit (e4dd531e)
+- **Changed** `Nette\Application\UI\Component::link()` now treats an argument passed both by position and by name for the same parameter of the target method, e.g. `link('show', ['id' => 1, 2])`, as an invalid link reported according to `Nette\Application\UI\Presenter::$invalidLinkMode`; previously the positional value was used and the named one silently dropped, so pass each parameter only once (fc1fe9a5)
+- **Changed** `Nette\Application\UI\Component::checkRequirements()` is now called before `#[Nette\Application\Attributes\Requires]` is evaluated, so it may set up the user the attribute asks about; previously it was called after it and only when the attribute let the request in (879db94d)
+- **Changed** `#[Nette\Application\Attributes\Requires]` on a presenter class now applies also to its descendants, a rule set in a descendant overriding the same rule of its ancestors; previously a class-level attribute of an ancestor was ignored, so restate in the descendant any rule it is not to inherit (2664c92a)
 
 ## 3.3.1
 
