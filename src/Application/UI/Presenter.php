@@ -341,7 +341,8 @@ abstract class Presenter extends Control implements Application\IPresenter
 
 
 	/**
-	 * This method will be called when the user is not allowed the resource required by #[Requires(allowed: ...)].
+	 * This method will be called when the user is not logged in or not allowed the resource, as required
+	 * by #[Requires(loggedIn: true)] or #[Requires(allowed: ...)].
 	 * It responds with 403; override it to redirect a guest to the sign-in page, for example.
 	 */
 	public function denyAccess(): never

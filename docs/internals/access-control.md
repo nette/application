@@ -43,6 +43,10 @@ of an independent login, so the opposite order would check another login.
   `LinkGenerator::validateLinkTarget` consults for every mode except `forward`
   (see link-generation.md). Violation at runtime → 4xx.
 - `ajax: true` — non-AJAX request → 403.
+- `loggedIn: true` — `User::isLoggedIn()`, `allowed:` — `User::isAllowed()` for the
+  given resource without a privilege. Violation → `Presenter::denyAccess()`, public
+  and overridable, 403 by default. At class level they run before `startup`, so the
+  voters cannot rely on anything it sets up.
 - `sameOrigin: true` — see below.
 
 ## The implicit signal CSRF rule

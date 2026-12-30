@@ -152,6 +152,10 @@ final class AccessPolicy
 			);
 		}
 
+		if ($attribute->loggedIn && !$this->presenter->getUser()->isLoggedIn()) {
+			$this->presenter->denyAccess();
+		}
+
 		if ($attribute->allowed !== null && !$this->presenter->getUser()->isAllowed($attribute->allowed)) {
 			$this->presenter->denyAccess();
 		}
