@@ -22,7 +22,9 @@ No single file shows this; the policy is applied wherever user code is about to 
    `createComponent<Name>()` method, so a component can be guarded at creation.
 
 At all three sites the (older, unrelated) `checkRequirements()` user hook is
-also called with the same reflection — the two mechanisms coexist.
+also called with the same reflection — the two mechanisms coexist. The hook runs
+first: it may set up the user the attributes ask about, typically the namespace
+of an independent login, so the opposite order would check another login.
 
 ## `#[Requires]` semantics
 

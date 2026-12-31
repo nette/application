@@ -90,8 +90,8 @@ abstract class Component extends Nette\ComponentModel\Container implements Signa
 	{
 		if (method_exists($this, $method = 'createComponent' . $name)) {
 			$rm = new \ReflectionMethod($this, $method);
-			new AccessPolicy($rm)->checkAccess($this);
 			$this->checkRequirements($rm);
+			new AccessPolicy($rm)->checkAccess($this);
 		}
 		return parent::createComponent($name);
 	}
@@ -121,8 +121,8 @@ abstract class Component extends Nette\ComponentModel\Container implements Signa
 		}
 
 		$rm = $rc->getMethod($method);
-		new AccessPolicy($rm)->checkAccess($this);
 		$this->checkRequirements($rm);
+		new AccessPolicy($rm)->checkAccess($this);
 		try {
 			$args = ParameterConverter::toArguments($rm, $params);
 		} catch (Nette\InvalidArgumentException $e) {
