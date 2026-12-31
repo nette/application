@@ -109,8 +109,8 @@ abstract class Component extends Nette\ComponentModel\Container implements Signa
 		}
 
 		$rm = $rc->getMethod($method);
-		(new AccessPolicy($rm))->checkAccess($this);
 		$this->checkRequirements($rm);
+		(new AccessPolicy($rm))->checkAccess($this);
 		try {
 			$args = ParameterConverter::toArguments($rm, $params);
 		} catch (Nette\InvalidArgumentException $e) {

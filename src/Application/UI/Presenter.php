@@ -198,8 +198,8 @@ abstract class Presenter extends Control implements Application\IPresenter
 
 		try {
 			// CHECK REQUIREMENTS
-			(new AccessPolicy(static::getReflection()))->checkAccess($this);
 			$this->checkRequirements(static::getReflection());
+			(new AccessPolicy(static::getReflection()))->checkAccess($this);
 			$this->checkHttpMethod();
 
 			// STARTUP

@@ -8,7 +8,7 @@ non-local knowledge (some steps sit where a reader would not expect).
 Before the `try`: `initGlobalParameters()` parses the action, the signal, and the
 signal receiver, and calls `loadState()`. Then, inside the `try`:
 
-1. **checkRequirements** — access policy, `checkRequirements`, HTTP method check.
+1. **checkRequirements** — `checkRequirements`, access policy, HTTP method check.
 2. **startup** — `onStartup`, then `startup()`, then a guard that the child called
    `parent::startup()` (else `InvalidStateException`).
 3. **`action<Action>()`** — via `tryCall`. A `SwitchException` here re-enters with a
