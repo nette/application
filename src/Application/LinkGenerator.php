@@ -299,7 +299,7 @@ final class LinkGenerator
 
 		if ($relative) {
 			$hostUrl = $this->refUrl->getHostUrl() . '/';
-			if (str_starts_with($url, $hostUrl)) {
+			if (str_starts_with($url, $hostUrl) && ($url[strlen($hostUrl)] ?? '') !== '/') { // two slashes would be followed by the name of another host
 				$url = substr($url, strlen($hostUrl) - 1);
 			}
 		}
