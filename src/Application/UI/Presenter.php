@@ -1050,7 +1050,10 @@ abstract class Presenter extends Control implements Application\IPresenter
 
 		if ($relative ?? !$this->absoluteUrls) {
 			$hostUrl = $this->refUrlCache->getHostUrl() . '/';
-			if (strncmp($url, $hostUrl, strlen($hostUrl)) === 0) {
+			if (
+				strncmp($url, $hostUrl, strlen($hostUrl)) === 0
+				&& ($url[strlen($hostUrl)] ?? '') !== '/' // two slashes would be followed by the name of another host
+			) {
 				$url = substr($url, strlen($hostUrl) - 1);
 			}
 		}
