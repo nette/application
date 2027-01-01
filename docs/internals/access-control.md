@@ -78,8 +78,8 @@ page reloads without it. `detectedCsrf()` is public and overridable. When signal
 
 `Form::signalReceived('submit')` does **not** go through `AccessPolicy` for CSRF:
 it calls `isFrom()` itself, so the rules for plain `http://` above hold for it too,
-gated by the `$crossOrigin` flag from nette/forms (`allowCrossOrigin()`), and calls
-the same `detectedCsrf()`. Two more suppressions live here: a request with the
+unless `allowCrossOrigin()` was called (or a subclass set the property `$crossOrigin`
+of nette/forms 3.x), and it calls the same `detectedCsrf()`. Two more suppressions live here: a request with the
 `RESTORED` flag (set by `Presenter::restoreRequest` for re-sent POSTs) skips
 `fireEvents()` entirely, and `receiveHttpData()` returns null for forwarded
 requests — a form never submits across a forward.

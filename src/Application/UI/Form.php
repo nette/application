@@ -164,7 +164,11 @@ class Form extends Nette\Forms\Form implements SignalReceiver
 			$class = static::class;
 			throw new BadSignalException("Missing handler for signal '$signal' in $class.");
 
-		} elseif ($this->allowedOrigin && !$presenter->getHttpRequest()->isFrom($this->allowedOrigin)) {
+		} elseif (
+			$this->allowedOrigin
+			&& !($this->crossOrigin ?? false) // property of nette/forms 3.x
+			&& !$presenter->getHttpRequest()->isFrom($this->allowedOrigin)
+		) {
 			$presenter->detectedCsrf();
 
 		} elseif (!$presenter->getRequest()->hasFlag(Nette\Application\Request::Restored)) {

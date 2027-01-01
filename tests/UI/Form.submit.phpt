@@ -158,6 +158,18 @@ test('cross-site POST after allowCrossOrigin() calls onSuccess', function () {
 });
 
 
+if (property_exists(Nette\Forms\Form::class, 'crossOrigin')) { // nette/forms 3.x
+	test('cross-site POST to a form with property $crossOrigin calls onSuccess', function () {
+		$presenter = submit(['name' => 'John'], 'cross-site', fn(UI\Form $form) => (function () {
+			$this->crossOrigin = true;
+		})->call($form));
+
+		Assert::count(1, $presenter->success);
+		Assert::same(0, $presenter->csrf);
+	});
+}
+
+
 test('request without the signal does not submit the form', function () {
 	$presenter = submit(['name' => 'John'], signal: false);
 
