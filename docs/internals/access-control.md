@@ -68,8 +68,9 @@ page reloads without it. `detectedCsrf()` is public and overridable.
 ## `UI\Form` has its own, parallel check
 
 `Form::signalReceived('submit')` does **not** go through `AccessPolicy` for CSRF:
-it re-checks `Sec-Fetch-Site` itself, gated by the `$crossOrigin` flag from
-nette/forms (`allowCrossOrigin()`), and calls the same `detectedCsrf()`. Two more
+it re-checks `Sec-Fetch-Site` itself, unless `allowCrossOrigin()` was called (or a
+subclass set the property `$crossOrigin` of nette/forms 3.x), and calls the same
+`detectedCsrf()`. Two more
 suppressions live here: a request with the `RESTORED` flag (set by
 `Presenter::restoreRequest` for re-sent POSTs) skips `fireEvents()` entirely, and
 `receiveHttpData()` returns null for forwarded requests — a form never submits
